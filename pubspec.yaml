@@ -29,6 +29,8 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   icons_launcher: ^3.0.3
+  # CORREGIDO: Usando la versión ^0.0.3 para evitar el error "doesn't match any versions".
+  splash_master: ^0.0.3 
 
 flutter:
   uses-material-design: true
@@ -44,10 +46,44 @@ flutter:
     - assets/shaders/orb_shader.frag
     - assets/shaders/ui_glitch.frag
 
+# --- Configuraciones de Herramientas (Tool Configurations) ---
+
 icons_launcher:
-  image_path: "assets/images/incono.png"
+  # La ruta aquí ya estaba correcta, con 'images/'
+  image_path: "assets/images/incono.png" 
   platforms:
     android:
       enable: true
     ios:
       enable: true
+      
+splash_master:
+  # Use to specifies the color for the splash screen
+  color: '#FFFFFF'
+  # CORREGIDO: Se añadió 'images/' a la ruta.
+  image: 'assets/images/incono.png' 
+  # Provides content mode for splash image in iOS
+  ios_content_mode: 'center'
+  # Provides gravity for splash image in Android
+  android_gravity: 'center'
+  # CORREGIDO: Se añadió 'images/' a la ruta.
+  background_image: 'assets/images/incono.png' 
+  # Provided content mode for splash image in background for iOS
+  ios_background_content_mode: 'scaleToFill'
+  # Provides gravity for background image in Android
+  android_background_image_gravity: 'fill'
+  # CORREGIDO: Se añadió 'images/' a la ruta.
+  image_dark_android: 'assets/images/incono.png' 
+  # Provides gravity for splash image for Android in dark mode
+  android_dark_gravity_key: 'center'
+  # Use to specifies the color for the splash screen for Android in dark mode
+  color_dark_android: '#000000'
+  # Section to specifies the configuration for the splash in Android 12+
+  android_12_and_above:
+    # Provides the background color of splash screen
+    color: '#FFFFFF'
+    # CORREGIDO: Se añadió 'images/' a la ruta.
+    image: 'assets/images/incono.png' 
+    # Provides branding image which is shown under main icon image.
+    # CORREGIDO: Se añadió 'images/' a la ruta.
+    branding_image: 'assets/images/incono.png'

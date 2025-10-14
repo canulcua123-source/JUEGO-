@@ -5,8 +5,12 @@
 import FlutterMacOS
 import Foundation
 
+import rive_common
+import video_player_avfoundation
 import window_size
 
 func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
+  RivePlugin.register(with: registry.registrar(forPlugin: "RivePlugin"))
+  FVPVideoPlayerPlugin.register(with: registry.registrar(forPlugin: "FVPVideoPlayerPlugin"))
   WindowSizePlugin.register(with: registry.registrar(forPlugin: "WindowSizePlugin"))
 }
